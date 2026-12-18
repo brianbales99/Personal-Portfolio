@@ -7,9 +7,9 @@ export const site = {
   name: "Brian Bales",
   /** Shown in the nav bar (keep short). */
   navBrand: "Brian Bales",
-  role: "Software Engineer",
+  role: "AI Engineer",
 
-  documentTitle: "Brian Bales | Software Engineer",
+  documentTitle: "Brian Bales | AI Engineer at SERVPRO",
 
   resume: {
     /** Default / nav shortcut — one-page version. */
@@ -33,21 +33,21 @@ export const site = {
   },
 
   home: {
-    statusBadge: "Open to opportunities",
+    statusBadge: "AI Engineer at SERVPRO",
     headline: {
       line1: "Building",
       accent: "production-ready",
       line2: "software systems.",
     },
     intro:
-      "Software Engineer in Los Angeles, CA focused on internal production tools, SaaS integrations, workflow automation, and AI-powered applications.",
+      "AI Engineer at SERVPRO in Los Angeles, CA, with a software engineering background in internal production tools, SaaS integrations, workflow automation, and AI-powered applications.",
     portraitSrc: "/portrait.png",
     portraitAlt: "Brian Bales — professional photo",
 
     summarySection: {
       eyebrow: "Professional summary",
       title: "SUMMARY",
-      body: "Software Engineer with experience building internal production tools, full-stack SaaS applications, and AI-powered workflows across entertainment and enterprise environments. Skilled in React, JavaScript/TypeScript, Python, Node.js, SQL, REST APIs, and cloud platforms. Proven ability to partner with business stakeholders, translate operational needs into technical solutions, troubleshoot integrations, and rapidly learn new platforms.",
+      body: "AI Engineer at SERVPRO with a software engineering background building internal production tools, full-stack SaaS applications, and AI-powered workflows across entertainment and enterprise environments. Skilled in React, JavaScript/TypeScript, Python, Node.js, SQL, REST APIs, and cloud platforms. Proven ability to partner with business stakeholders, translate operational needs into technical solutions, troubleshoot integrations, and rapidly learn new platforms. Fluent in English and Spanish.",
     },
 
     techSection: {
@@ -207,14 +207,24 @@ export const site = {
     experienceSection: {
       eyebrow: "Work Experience",
       title: "EXPERIENCE",
-      metaLine: "From my resume",
+      metaLine: "Resume and LinkedIn",
       items: [
+        {
+          id: "servpro-ai",
+          company: "SERVPRO",
+          role: "AI Engineer",
+          location: "Los Angeles, CA",
+          range: "October 2026 - Present",
+          bullets: [
+            "Current AI Engineer at SERVPRO in Los Angeles.",
+          ],
+        },
         {
           id: "handshake-ai-contract",
           company: "Handshake AI",
-          role: "AI Engineer (Contract)",
+          role: "AI Engineer",
           location: "Remote",
-          range: "January 2026 - Present",
+          range: "January 2026 - November 2026",
           bullets: [
             "Evaluate frontier AI model outputs across coding and technical reasoning tasks, assessing accuracy, logic, instruction-following, completeness, and edge cases.",
             "Create structured technical feedback and response-validation workflows that help improve model quality and reliability.",
@@ -237,9 +247,9 @@ export const site = {
         {
           id: "fox-corp-business-data",
           company: "FOX Corporation",
-          role: "Software Developer",
+          role: "Software Developer / Business Analysis",
           location: "Los Angeles, CA",
-          range: "September 2024 - December 2024",
+          range: "September 2024 - November 2024",
           bullets: [
             "Developed Salesforce Playbook tools for production scheduling and crew coordination using JavaScript, Lightning Web Components, Apex, and HTML/CSS.",
             "Integrated crew availability, project workload, and scheduling data into a unified SaaS workflow to improve production coordination.",
@@ -271,12 +281,12 @@ export const site = {
         {
           id: "csun-bs-cs",
           school: "California State University, Northridge",
-          degree: "B.S. Computer Science",
+          degree: "B.S. Computer Science, 2017-2022",
         },
         {
           id: "csun-ms-se",
           school: "California State University, Northridge",
-          degree: "M.S. Software Engineering",
+          degree: "M.S. Software Engineering, 2023-2025",
         },
       ],
     },
@@ -349,13 +359,13 @@ export const site = {
     titleAccent: "PORTFOLIO",
     blurb:
       "Representative engineering work that shows how I design, build, and deliver reliable systems end-to-end.",
-    statusLine: "Status: Open to full-time roles",
+    statusLine: "AI Engineer at SERVPRO",
     items: [
       {
         slug: "dreamcatcher",
         title: "Dreamcatcher — Relive Dreams",
         description:
-          "Full-stack iOS app that turns dream journal entries into AI interpretations and personalized visual dream experiences. Live on the App Store.",
+          "Flutter mobile app that combines an alarm clock with AI-powered dream capture and journaling through voice, text, and guided input. AI APIs generate dream interpretations and turn entries into videos stored in a calendar-based journal (Google Veo and OpenAI). Built with Flutter, fly.io, and Supabase, with a modular architecture and subscription-based features. Live on the App Store.",
         category: "featured",
         image: "/dreamcatcher-thumb.png",
         imageAlt: "Dreamcatcher sleeping sheep logo",
@@ -376,7 +386,7 @@ export const site = {
         slug: "ai-flutter",
         title: "Pixloo.AI: ai_flutter",
         description:
-          "This is Pixloo.AI / AI Creator, a Flutter app that lets users generate images from text prompts and create animations from images with a modern, mobile-first UI. It includes login/onboarding plus billing & usage tracking (credits, purchase history) and integrates services like Supabase (auth/backend) with optional in-app purchases and ads.",
+          "Full-stack iOS Flutter app for AI image and video generation. Users generate images from text prompts and create animations from images, with login, onboarding, and billing and usage tracking. Integrates Supabase for auth and backend, with optional in-app purchases and ads. Live on the App Store.",
         category: "featured",
         image: "/pixloo-thumb.png",
         imageAlt: "Pixloo.AI app icon",
@@ -397,7 +407,7 @@ export const site = {
         slug: "personal-portfolio-repo",
         title: "Personal-Portfolio",
         description:
-          "This is my personal web page built to showcase my work as a software engineer—projects, publications, and a live resume—using a fast React + TypeScript stack with a clean, modern UI and easy-to-update content.",
+          "This is my personal web page built to showcase my work as an AI engineer and software engineer—projects, publications, and a live resume—using a fast React + TypeScript stack with a clean, modern UI and easy-to-update content.",
         category: "featured",
         image: "/personal-portfolio.png",
         imageAlt: "Personal portfolio screenshot",
@@ -608,7 +618,7 @@ export const site = {
       },
     ],
     contact: {
-      title: "Hiring or questions?",
+      title: "Get in touch",
       body:
         "Email is the fastest way to reach me at Brianbales99@gmail.com. You can also download my 1-page or 2-page resume from the home page.",
     },

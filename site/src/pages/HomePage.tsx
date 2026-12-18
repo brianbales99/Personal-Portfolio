@@ -1,7 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { SiteNav } from "../components/SiteNav";
 import { SiteFooter } from "../components/SiteFooter";
 import { site } from "../content/site";
+
+const startYear = (range: string) => range.match(/\d{4}/)?.[0] ?? "";
+
+const experienceCols = "md:grid-cols-[5.5rem_minmax(0,1fr)_10rem_12.5rem]";
 
 export function HomePage() {
   useEffect(() => {
@@ -10,291 +14,292 @@ export function HomePage() {
 
   const h = site.home;
   const resume = site.resume;
+  const current = h.experienceSection.items[0];
+  const masters = h.educationSection.items[h.educationSection.items.length - 1];
+
+  const facts = [
+    { label: "Now", value: h.statusBadge },
+    { label: "Based", value: current.location },
+    { label: "Degree", value: masters.degree.split(",")[0] },
+    { label: "Languages", value: "English and Spanish" },
+  ];
 
   return (
-    <div className="selection:bg-primary/30 selection:text-primary bg-background text-on-background">
+    <div className="min-h-screen bg-paper text-ink">
       <SiteNav />
-      <main className="relative min-h-screen">
-        <section className="relative grid-bg overflow-hidden px-6 pb-24 pt-12 md:px-12">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="z-10 space-y-8 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border-l-2 border-primary bg-surface-container-high px-3 py-1">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-tertiary" />
-                <span className="font-label text-xs uppercase tracking-widest text-primary">
-                  {h.statusBadge}
-                </span>
-              </div>
-              <h1 className="font-headline text-6xl font-bold leading-tight tracking-tighter md:text-8xl">
+      <main>
+        {/* Hero */}
+        <section className="wrap pb-14 pt-10 md:pb-20 md:pt-14 lg:pt-16">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col justify-center lg:col-span-7">
+              <p className="label enter mb-4 text-green">~/brian · {site.role}</p>
+              <h1 className="display enter text-[clamp(2.5rem,5.6vw,4.5rem)] text-ink">
                 {h.headline.line1}{" "}
-                <span className="text-primary italic">{h.headline.accent}</span>
-                <br />
+                <mark className="marker whitespace-nowrap">{h.headline.accent}</mark>{" "}
                 {h.headline.line2}
               </h1>
-              <p className="font-body max-w-xl text-lg leading-relaxed text-on-surface-variant">
+              <p
+                className="enter mt-6 max-w-[56ch] text-lg leading-relaxed text-muted md:text-xl"
+                style={{ "--d": "120ms" } as CSSProperties}
+              >
                 {h.intro}
               </p>
-              <div className="flex flex-wrap gap-4 pt-4">
-                <a
-                  href={resume.onePage.publicPath}
-                  download
-                  className="group font-headline flex items-center gap-2 rounded-stitch-lg bg-primary px-8 py-4 font-bold uppercase tracking-wider text-on-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(143,245,255,0.4)]"
-                >
+              <div
+                className="enter mt-8 flex flex-col gap-3 sm:flex-row"
+                style={{ "--d": "200ms" } as CSSProperties}
+              >
+                <a href={resume.onePage.publicPath} download className="btn btn-primary">
+                  <span className="material-symbols-outlined" aria-hidden="true">
+                    download
+                  </span>
                   {resume.onePage.buttonLabel}
-                  <span className="material-symbols-outlined transition-transform group-hover:translate-y-1">
+                </a>
+                <a href={resume.twoPage.publicPath} download className="btn btn-secondary">
+                  <span className="material-symbols-outlined" aria-hidden="true">
                     download
+                  </span>
+                  {resume.twoPage.buttonLabel}
+                </a>
+              </div>
+              <div
+                className="enter mt-6 flex gap-6 text-[0.95rem] font-medium text-green"
+                style={{ "--d": "260ms" } as CSSProperties}
+              >
+                <a
+                  className="link inline-flex min-h-[44px] items-center gap-1"
+                  href={site.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                  <span className="material-symbols-outlined text-base" aria-hidden="true">
+                    north_east
                   </span>
                 </a>
                 <a
-                  href={resume.twoPage.publicPath}
-                  download
-                  className="group font-headline flex items-center gap-2 rounded-stitch-lg border border-primary/40 bg-surface-container-highest px-8 py-4 font-bold uppercase tracking-wider text-primary transition-all duration-300 hover:border-primary hover:shadow-[0_0_20px_rgba(143,245,255,0.25)]"
+                  className="link inline-flex min-h-[44px] items-center gap-1"
+                  href={site.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  {resume.twoPage.buttonLabel}
-                  <span className="material-symbols-outlined transition-transform group-hover:translate-y-1">
-                    download
+                  LinkedIn
+                  <span className="material-symbols-outlined text-base" aria-hidden="true">
+                    north_east
                   </span>
                 </a>
-                <div className="flex items-center gap-2">
-                  <a
-                    className="font-label flex items-center rounded-stitch-lg border border-outline-variant/20 p-4 text-secondary transition-all duration-300 hover:bg-secondary hover:text-on-secondary"
-                    href={site.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="material-symbols-outlined">link</span>
-                    <span className="ml-2 text-xs uppercase">GitHub</span>
-                  </a>
-                  <a
-                    className="font-label flex items-center rounded-stitch-lg border border-outline-variant/20 p-4 text-secondary transition-all duration-300 hover:bg-secondary hover:text-on-secondary"
-                    href={site.links.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="material-symbols-outlined">share</span>
-                    <span className="ml-2 text-xs uppercase">LinkedIn</span>
-                  </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="border border-rule bg-card p-3 sm:p-4">
+                <div className="mb-3 flex items-center justify-between border-b border-rule pb-2 font-mono text-[0.72rem] text-muted">
+                  <span>portrait.png</span>
+                  <span className="text-green">768×1024</span>
+                </div>
+                <div className="enter-photo mx-auto aspect-[3/4] w-full max-w-[420px] overflow-hidden bg-paper">
+                  <img
+                    alt={h.portraitAlt}
+                    src={h.portraitSrc}
+                    width={768}
+                    height={1024}
+                    className="h-full w-full object-cover object-[center_18%]"
+                  />
                 </div>
               </div>
             </div>
-            <div className="group relative lg:col-span-5">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-stitch-xl bg-surface-container shadow-2xl">
-                <img
-                  alt={h.portraitAlt}
-                  className="h-full w-full object-cover opacity-80 grayscale contrast-125 transition-all duration-700 group-hover:opacity-100 group-hover:grayscale-0"
-                  src={h.portraitSrc}
-                />
+          </div>
+
+          <dl className="mt-12 grid grid-cols-1 border-l border-t border-rule sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+            {facts.map((f) => (
+              <div key={f.label} className="border-b border-r border-rule px-4 py-4 md:px-5">
+                <dt className="label text-muted">{f.label}</dt>
+                <dd className="mt-1.5 font-semibold text-ink">{f.value}</dd>
               </div>
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/10 blur-[80px]" />
-              <div className="absolute -bottom-20 -left-10 h-60 w-60 rounded-full bg-secondary/10 blur-[100px]" />
-            </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* Summary */}
+        <section className="border-t border-rule">
+          <div className="wrap grid gap-6 py-16 md:py-24 lg:grid-cols-12 lg:gap-12">
+            <h2 className="section-title text-green lg:col-span-4">
+              {h.summarySection.title}
+            </h2>
+            <p className="max-w-[62ch] text-xl leading-relaxed text-ink md:text-[1.375rem] md:leading-[1.6] lg:col-span-8">
+              {h.summarySection.body}
+            </p>
           </div>
         </section>
-        <section className="bg-surface-container-low py-24">
-          <div className="mx-auto max-w-7xl px-6 md:px-12">
-            <div>
-              <div className="mb-10 space-y-2">
-                <span className="font-label text-xs uppercase tracking-widest text-tertiary">
-                  {h.summarySection.eyebrow}
-                </span>
-                <h3 className="font-headline text-3xl font-bold md:text-4xl">
-                  {h.summarySection.title}
-                </h3>
-              </div>
-              <p className="font-body max-w-4xl text-lg leading-relaxed text-on-surface-variant">
-                {h.summarySection.body}
-              </p>
-            </div>
 
-            <div className="mt-20">
-              <div className="mb-10 space-y-2">
-                <span className="font-label text-xs uppercase tracking-widest text-tertiary">
-                  {h.educationSection.eyebrow}
-                </span>
-                <h3 className="font-headline text-3xl font-bold md:text-4xl">
-                  {h.educationSection.title}
-                </h3>
+        {/* Experience */}
+        <section className="border-t border-rule">
+          <div className="wrap py-16 md:py-24">
+            <h2 className="section-title text-green">{h.experienceSection.title}</h2>
+
+            <div className="mt-10 border border-green bg-card">
+              <div
+                className={`label hidden bg-green text-on-green md:grid ${experienceCols}`}
+                aria-hidden="true"
+              >
+                <div className="px-5 py-3">Year</div>
+                <div className="px-5 py-3">Role and company</div>
+                <div className="px-5 py-3">Where</div>
+                <div className="px-5 py-3">When</div>
               </div>
 
-              <div className="grid gap-6 md:grid-cols-2">
-                {h.educationSection.items.map((ed) => (
-                  <div
-                    key={ed.id}
-                    className="rounded-stitch-xl border border-primary/15 bg-surface-container-highest p-8"
-                  >
-                    <div className="font-label text-xs uppercase tracking-widest text-tertiary">
-                      {ed.school}
-                    </div>
-                    <div className="mt-2 font-headline text-xl font-bold text-on-surface">
-                      {ed.degree}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="mt-20">
-              <div className="mb-10 space-y-2">
-                <span className="font-label text-xs uppercase tracking-widest text-tertiary">
-                  {h.experienceSection.eyebrow}
-                </span>
-                <h3 className="font-headline text-3xl font-bold md:text-4xl">
-                  {h.experienceSection.title}
-                </h3>
-              </div>
-
-              <div className="space-y-6">
-                {h.experienceSection.items.map((item) => (
+              {h.experienceSection.items.map((item) => {
+                const isCurrent = /present/i.test(item.range);
+                return (
                   <article
                     key={item.id}
-                    className="rounded-stitch-xl border border-primary/15 bg-surface-container-highest p-8"
+                    className={`grid grid-cols-[3.75rem_minmax(0,1fr)] border-t border-rule first-of-type:border-t-0 md:first-of-type:border-t ${experienceCols}`}
                   >
-                    <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-                      <div className="space-y-1">
-                        <div className="font-label text-xs uppercase tracking-widest text-tertiary">
-                          {item.company}
-                        </div>
-                        <h3 className="font-headline text-2xl font-bold text-on-surface">
-                          {item.role}
-                        </h3>
-                        <div className="font-label text-xs uppercase tracking-[0.06em] text-on-surface-variant">
-                          {item.location} · {item.range}
-                        </div>
-                      </div>
+                    <div className="border-r border-rule px-3 py-5 md:px-5 md:py-6">
+                      <span className="display tabular block text-[1.5rem] text-green md:text-[1.875rem]">
+                        {startYear(item.range)}
+                      </span>
                     </div>
 
-                    <ul className="mt-4 space-y-2">
-                      {item.bullets.map((b) => (
-                        <li
-                          key={b}
-                          className="font-body text-sm leading-relaxed text-on-surface-variant"
-                        >
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-20">
-              <div className="mb-10 space-y-2">
-                <span className="font-label text-xs uppercase tracking-widest text-tertiary">
-                  Skills
-                </span>
-                <h3 className="font-headline text-3xl font-bold md:text-4xl">
-                  SKILLS
-                </h3>
-              </div>
-
-              <div className="grid gap-6 md:grid-cols-3">
-                {h.techSection.skills.map((cat) => {
-                  const toneClass =
-                    cat.tone === "primary"
-                      ? "border-primary text-primary"
-                      : cat.tone === "secondary"
-                        ? "border-secondary text-secondary"
-                        : "border-tertiary text-tertiary";
-
-                  return (
-                    <div
-                      key={cat.title}
-                      className={`group rounded-stitch-xl border border-primary/15 bg-surface-container-highest p-6 transition-all duration-300 hover:translate-y-[-4px] border-l-4 ${toneClass.split(" ")[0]}`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span
-                          className={`material-symbols-outlined text-3xl ${toneClass.split(" ").slice(1).join(" ")}`}
-                        >
-                          {cat.icon}
-                        </span>
-                        <h4 className="font-headline text-xl font-bold text-on-surface">
-                          {cat.title}
-                        </h4>
+                    <div className="px-4 py-5 md:px-5 md:py-6">
+                      <h3 className="text-xl font-bold leading-snug text-ink md:text-[1.375rem]">
+                        {item.role}
+                      </h3>
+                      <p className="mt-0.5 font-semibold text-green">{item.company}</p>
+                      <div className="mt-2 text-sm text-muted md:hidden">
+                        <p className="flex flex-wrap items-center gap-2">
+                          {isCurrent ? (
+                            <span className="label bg-flag px-1.5 py-0.5 text-on-green">Now</span>
+                          ) : null}
+                          <span className="tabular">{item.range}</span>
+                        </p>
+                        <p className="mt-0.5">{item.location}</p>
                       </div>
-
-                      <div className="mt-4 flex flex-col gap-2">
-                        {cat.items.map((i) => (
-                          <div
-                            key={i}
-                            className="font-label block text-sm uppercase tracking-[0.03em] text-on-surface-variant"
+                      <ul className="mt-4 max-w-[72ch] space-y-2.5">
+                        {item.bullets.map((b) => (
+                          <li
+                            key={b}
+                            className="relative pl-5 text-[0.9375rem] leading-relaxed text-muted before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:bg-green"
                           >
-                            {i}
-                          </div>
+                            {b}
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
 
+                    <div className="hidden border-l border-rule px-5 py-6 text-[0.9375rem] text-muted md:block">
+                      {item.location}
+                    </div>
+                    <div className="hidden border-l border-rule px-5 py-6 text-[0.9375rem] md:block">
+                      {isCurrent ? (
+                        <span className="label mb-2 inline-block bg-flag px-1.5 py-0.5 text-on-green">
+                          Now
+                        </span>
+                      ) : null}
+                      <span className="tabular block text-ink">{item.range}</span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 pb-24 md:px-12">
-          <div className="rounded-stitch-xl border border-primary/15 bg-surface-container-highest p-8 md:p-12">
-            <div className="flex flex-col gap-10 md:flex-row md:items-center">
-              <div className="w-full md:w-2/5">
-                {h.certifications.items.map((c) => (
-                  <img
-                    key={c.verifyUrl}
-                    src={c.imageSrc}
-                    alt={c.imageAlt}
-                    className="h-auto w-full rounded-lg border border-outline-variant/15 shadow-[0_0_20px_rgba(143,245,255,0.08)]"
-                  />
-                ))}
-              </div>
-              <div className="space-y-4 md:w-3/5">
-                <span className="font-label text-xs uppercase tracking-widest text-tertiary">
-                  {h.certifications.eyebrow}
-                </span>
-                <h3 className="font-headline text-3xl font-bold md:text-4xl">
-                  {h.certifications.title}
-                </h3>
-                <div className="space-y-2 text-on-surface-variant">
-                  {h.certifications.items.map((c) => (
-                    <div key={c.verifyUrl} className="space-y-1">
-                      <div>
-                        <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">
-                          Issuer
-                        </span>
-                        <div className="font-body">{c.issuer}</div>
-                      </div>
-                      <div>
-                        <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">
-                          Issued
-                        </span>
-                        <div className="font-body">{c.issued}</div>
-                      </div>
-                      <div>
-                        <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">
-                          {c.credentialId}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
+        {/* Skills */}
+        <section className="border-t border-rule bg-card">
+          <div className="wrap py-16 md:py-24">
+            <h2 className="section-title text-green">Skills</h2>
+            <div className="mt-10 border-t border-rule">
+              {h.techSection.skills.map((cat) => (
+                <div
+                  key={cat.title}
+                  className="grid gap-3 border-b border-rule py-5 md:grid-cols-12 md:gap-8 md:py-6"
+                >
+                  <h3 className="label text-green md:col-span-3 md:pt-1.5">
+                    {cat.title}
+                  </h3>
+                  <ul className="flex flex-wrap gap-2 md:col-span-9">
+                    {cat.items.map((i) => (
+                      <li key={i} className="chip border-rule text-ink">
+                        {i}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <div className="flex flex-wrap gap-3">
-                  {h.certifications.items.map((c) => (
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Education and certification */}
+        <section>
+          <div className="wrap grid gap-14 py-16 md:py-24 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <h2 className="section-title text-green">{h.educationSection.title}</h2>
+              <ul className="mt-10 border-t-2 border-green">
+                {h.educationSection.items.map((ed) => (
+                  <li key={ed.id} className="border-b border-rule py-5">
+                    <h3 className="text-lg font-bold leading-snug text-ink">{ed.degree}</h3>
+                    <p className="mt-1 text-muted">{ed.school}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-7">
+              <h2 className="section-title text-green">{h.certifications.eyebrow}</h2>
+              {h.certifications.items.map((c) => (
+                <article
+                  key={c.verifyUrl}
+                  className="mt-10 grid border border-green bg-card sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+                >
+                  <div className="flex items-center justify-center border-b border-rule bg-[#0a1628] p-4 sm:border-b-0 sm:border-r">
+                    <img
+                      src={c.imageSrc}
+                      alt={c.imageAlt}
+                      width={1280}
+                      height={720}
+                      className="h-auto max-h-[280px] w-full object-contain"
+                    />
+                  </div>
+                  <div className="flex flex-col p-5 md:p-6">
+                    <h3 className="text-xl font-bold leading-snug text-ink">
+                      {h.certifications.title}
+                    </h3>
+                    <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-[0.9375rem]">
+                      <div>
+                        <dt className="label text-muted">Issuer</dt>
+                        <dd className="mt-1 text-ink">{c.issuer}</dd>
+                      </div>
+                      <div>
+                        <dt className="label text-muted">Issued</dt>
+                        <dd className="mt-1 text-ink">{c.issued.replace(/^Issued\s+/i, "")}</dd>
+                      </div>
+                      <div className="col-span-2">
+                        <dt className="label text-muted">Credential</dt>
+                        <dd className="tabular mt-1 text-ink">
+                          {c.credentialId.replace(/^Credential ID:\s*/i, "ID ")}
+                        </dd>
+                      </div>
+                    </dl>
                     <a
-                      key={c.verifyUrl}
                       href={c.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-stitch-lg bg-primary px-8 py-4 font-label text-xs font-bold uppercase tracking-wider text-on-primary transition-all hover:shadow-[0_0_30px_rgba(143,245,255,0.4)] active:scale-95"
+                      className="btn btn-secondary btn-sm mt-6 self-start"
                     >
                       Verify on Trailhead
-                      <span className="material-symbols-outlined">
-                        open_in_new
+                      <span className="material-symbols-outlined" aria-hidden="true">
+                        north_east
                       </span>
                     </a>
-                  ))}
-                </div>
-              </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
       </main>
-      <SiteFooter variant="split" />
+      <SiteFooter />
     </div>
   );
 }

@@ -3,6 +3,20 @@ import { SiteNav } from "../components/SiteNav";
 import { SiteFooter } from "../components/SiteFooter";
 import { site } from "../content/site";
 
+const frames: Record<
+  string,
+  { aspect: string; fit: "cover" | "contain"; position?: string; bg?: string }
+> = {
+  "about-basketball": { aspect: "aspect-[9/16]", fit: "cover", position: "center 35%" },
+  "about-golf": {
+    aspect: "aspect-[9/16]",
+    fit: "cover",
+    position: "center center",
+  },
+  "about-trading-cards": { aspect: "aspect-[594/664]", fit: "cover" },
+  "about-shoes": { aspect: "aspect-[8/5]", fit: "contain", bg: "#c4a07a" },
+};
+
 export function AboutPage() {
   useEffect(() => {
     document.title = `About Me | ${site.name}`;
@@ -11,67 +25,56 @@ export function AboutPage() {
   const a = site.home.aboutSection;
 
   return (
-    <div className="selection:bg-primary/30 min-h-screen bg-surface text-on-surface">
+    <div className="min-h-screen bg-paper text-ink">
       <SiteNav />
-      <main className="relative grid-pattern">
-        <section className="mx-auto max-w-screen-2xl px-8 pb-12 pt-20">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <span className="font-headline mb-4 block text-sm uppercase tracking-[0.3em] text-primary">
-                {a.eyebrow}
-              </span>
-              <h1 className="font-headline max-w-3xl text-5xl font-bold tracking-tighter text-on-surface md:text-7xl">
-                {a.title}
-              </h1>
-            </div>
-            <p className="font-body max-w-xl text-on-surface-variant md:text-right">
+      <main>
+        <section className="wrap pb-10 pt-12 md:pb-14 md:pt-20">
+          <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-12">
+            <h1 className="display enter text-[clamp(2.6rem,6vw,4.6rem)] uppercase text-ink lg:col-span-7">
+              {a.title}
+            </h1>
+            <p
+              className="enter max-w-[48ch] text-lg leading-relaxed text-muted lg:col-span-5"
+              style={{ animationDelay: "120ms" }}
+            >
               {a.blurb}
             </p>
           </div>
         </section>
 
-        <section className="mx-auto max-w-screen-2xl px-8 pb-32">
-          <div className="space-y-10">
+        <section className="wrap pb-16 md:pb-24" aria-label={a.eyebrow}>
+          <div className="border-t-2 border-green">
             {a.items.map((it, idx) => {
-              const tone =
-                it.tone === "primary"
-                  ? "border-primary/30 text-primary"
-                  : it.tone === "secondary"
-                    ? "border-secondary/30 text-secondary"
-                    : "border-tertiary/30 text-tertiary";
-
+              const flip = idx % 2 === 1;
+              const frame = frames[it.id] ?? { aspect: "aspect-[4/5]", fit: "contain" as const };
               return (
                 <article
                   key={it.id}
-                  className={`overflow-hidden rounded-stitch-xl border bg-surface-container-highest transition-all duration-500 hover:translate-y-[-3px] ${tone}`}
+                  className="grid items-center gap-6 border-b border-rule py-10 md:grid-cols-12 md:gap-10 md:py-14 lg:gap-12"
                 >
-                  <div
-                    className={`grid grid-cols-2 ${idx % 2 === 0 ? "" : "[&>*:first-child]:order-2 [&>*:last-child]:order-1"}`}
-                  >
-                    <div className="relative aspect-[3/4] w-full bg-surface-container-low">
+                  <div className={`md:col-span-6 ${flip ? "md:order-2" : ""}`}>
+                    <div
+                      className={`media-frame mx-auto w-full max-w-[420px] ${frame.aspect}`}
+                      style={{ backgroundColor: frame.bg ?? "#121922" }}
+                    >
                       <img
                         src={it.imageSrc}
                         alt={it.imageAlt}
-                        className="h-full w-full object-contain p-6 md:p-8"
+                        loading={idx === 0 ? "eager" : "lazy"}
+                        className={`h-full w-full ${
+                          frame.fit === "cover" ? "object-cover" : "object-contain"
+                        }`}
+                        style={frame.position ? { objectPosition: frame.position } : undefined}
                       />
-                      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(closest-side,rgba(14,238,252,0.10),transparent_70%)] opacity-70" />
                     </div>
-
-                    <div className="p-8 md:p-10">
-                      <div className="flex items-start gap-4">
-                        <span className="material-symbols-outlined text-4xl">
-                          {it.icon}
-                        </span>
-                        <div className="space-y-3">
-                          <h2 className="font-headline text-2xl font-bold text-on-surface">
-                            {it.title}
-                          </h2>
-                          <p className="font-body text-sm leading-relaxed text-on-surface-variant">
-                            {it.body}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+                  </div>
+                  <div className={`md:col-span-6 ${flip ? "md:order-1" : ""}`}>
+                    <h2 className="text-[1.75rem] font-bold leading-tight text-ink md:text-[2.25rem]">
+                      {it.title}
+                    </h2>
+                    <p className="mt-4 max-w-[56ch] text-[1.0625rem] leading-relaxed text-muted md:text-lg">
+                      {it.body}
+                    </p>
                   </div>
                 </article>
               );
@@ -79,8 +82,7 @@ export function AboutPage() {
           </div>
         </section>
       </main>
-      <SiteFooter variant="split" />
+      <SiteFooter />
     </div>
   );
 }
-

@@ -3,36 +3,224 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    color-scheme: dark;
+    scrollbar-color: #3ee0c4 #121922;
+    accent-color: #3ee0c4;
+  }
+  html {
+    @apply bg-paper;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
-    @apply min-h-screen antialiased;
+    @apply min-h-screen bg-paper font-sans text-ink antialiased;
+    background-image:
+      linear-gradient(to right, rgba(62, 224, 196, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(62, 224, 196, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    caret-color: #3ee0c4;
+  }
+  ::selection {
+    background: #3ee0c4;
+    color: #041410;
+  }
+  :focus-visible {
+    outline: 2px solid #3ee0c4;
+    outline-offset: 3px;
+  }
+  .on-green :focus-visible {
+    outline-color: #041410;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
 
 @layer components {
-  .font-headline {
-    font-family: "Space Grotesk", sans-serif;
+  .wrap {
+    @apply mx-auto w-full max-w-wrap px-5 sm:px-8 lg:px-12;
   }
-  .grid-pattern {
-    background-image: radial-gradient(
-      circle at 1px 1px,
-      rgba(68, 72, 79, 0.15) 1px,
-      transparent 0
-    );
-    background-size: 40px 40px;
+
+  .display {
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
   }
-  .grid-bg {
-    background-image: linear-gradient(
-        to right,
-        rgba(68, 72, 79, 0.05) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, rgba(68, 72, 79, 0.05) 1px, transparent 1px);
-    background-size: 40px 40px;
+  .section-title {
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    font-size: clamp(1.75rem, 3.6vw, 2.6rem);
   }
-  .terminal-chip {
-    border-left: 1px solid #8ff5ff;
+  .label {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .marker {
+    color: #e7eef6;
+    background: transparent;
+    text-decoration-line: underline;
+    text-decoration-color: #f4c534;
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.22em;
+    padding: 0 0.04em;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 border px-5 text-[0.95rem] font-semibold leading-none;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 160ms var(--ease-out);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn .material-symbols-outlined {
+    font-size: 1.15rem;
+  }
+  .btn-sm {
+    @apply min-h-[44px] px-4 text-sm;
+  }
+  .btn-primary {
+    @apply border-green bg-green text-on-green hover:border-green-deep hover:bg-green-deep;
+  }
+  .btn-secondary {
+    @apply border-green/50 bg-transparent text-green hover:border-green hover:bg-green-wash;
+  }
+  .btn-flag {
+    @apply border-flag bg-flag text-on-green hover:border-flag-deep hover:bg-flag-deep;
+  }
+  .btn-ghost {
+    @apply border-on-green/30 bg-transparent text-on-green hover:border-on-green hover:bg-on-green/10;
+  }
+  .btn[disabled],
+  .btn[aria-disabled="true"] {
+    @apply cursor-not-allowed opacity-60;
+    transform: none;
+  }
+
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color 150ms ease, color 150ms ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .chip {
+    @apply inline-flex items-center border px-2.5 py-1 font-mono text-[0.75rem] leading-tight;
+  }
+
   .material-symbols-outlined {
     font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    line-height: 1;
+  }
+
+  .media-frame {
+    @apply relative flex items-center justify-center overflow-hidden border border-rule bg-card;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lift {
+      transition:
+        transform 180ms var(--ease-out),
+        border-color 150ms ease;
+    }
+    .lift:hover {
+      transform: translateY(-2px);
+    }
+    .zoom img {
+      transition: transform 600ms var(--ease-out);
+    }
+    .zoom:hover img {
+      transform: scale(1.03);
+    }
+  }
+
+  .enter {
+    animation: enter-rise 640ms var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .enter-photo {
+    animation: enter-settle 900ms var(--ease-out) both;
+    animation-delay: 120ms;
+  }
+  .modal-backdrop {
+    animation: fade-in 200ms ease-out both;
+  }
+  .modal-panel {
+    animation: modal-in 240ms var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enter,
+    .enter-photo,
+    .modal-panel {
+      animation: fade-in 200ms ease-out both;
+    }
+    .lift:hover,
+    .zoom:hover img,
+    .btn:active {
+      transform: none;
+    }
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

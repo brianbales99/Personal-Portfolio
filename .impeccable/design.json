@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T03:11:00Z",
+  "title": "Design System: Brian Bales Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Card Stock", "canonical": "#EEF3EC", "tonalRamp": ["#10241B", "#26392F", "#4B5D54", "#74847B", "#A3B0A8", "#C9D2CB", "#EEF3EC", "#F9FBF8"] },
+      "card": { "role": "neutral", "displayName": "Scorecard White", "canonical": "#F9FBF8", "tonalRamp": ["#10241B", "#26392F", "#4B5D54", "#74847B", "#A3B0A8", "#C9D2CB", "#EEF3EC", "#F9FBF8"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#10241B", "tonalRamp": ["#10241B", "#26392F", "#4B5D54", "#74847B", "#A3B0A8", "#C9D2CB", "#EEF3EC", "#F9FBF8"] },
+      "muted": { "role": "neutral", "displayName": "Pencil", "canonical": "#4B5D54", "tonalRamp": ["#10241B", "#26392F", "#4B5D54", "#74847B", "#A3B0A8", "#C9D2CB", "#EEF3EC", "#F9FBF8"] },
+      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "#C9D2CB", "tonalRamp": ["#10241B", "#26392F", "#4B5D54", "#74847B", "#A3B0A8", "#C9D2CB", "#EEF3EC", "#F9FBF8"] },
+      "green": { "role": "primary", "displayName": "Course Green", "canonical": "#0F4A35", "tonalRamp": ["#072419", "#0A3527", "#0F4A35", "#2C6650", "#52846F", "#87AB99", "#C3DACB", "#E3E9E2"] },
+      "green-deep": { "role": "primary", "displayName": "Deep Green", "canonical": "#0A3527", "tonalRamp": ["#072419", "#0A3527", "#0F4A35", "#2C6650", "#52846F", "#87AB99", "#C3DACB", "#E3E9E2"] },
+      "green-wash": { "role": "primary", "displayName": "Green Wash", "canonical": "#E3E9E2", "tonalRamp": ["#072419", "#0A3527", "#0F4A35", "#2C6650", "#52846F", "#87AB99", "#C3DACB", "#E3E9E2"] },
+      "on-green": { "role": "primary", "displayName": "On-Green", "canonical": "#F1F6F0", "tonalRamp": ["#072419", "#0A3527", "#0F4A35", "#2C6650", "#52846F", "#87AB99", "#C3DACB", "#F1F6F0"] },
+      "on-green-muted": { "role": "primary", "displayName": "On-Green Muted", "canonical": "#C3DACB", "tonalRamp": ["#072419", "#0A3527", "#0F4A35", "#2C6650", "#52846F", "#87AB99", "#C3DACB", "#F1F6F0"] },
+      "flag": { "role": "secondary", "displayName": "Pin-Flag Yellow", "canonical": "#F4C534", "tonalRamp": ["#3D2F06", "#6B520B", "#A67E11", "#E5B320", "#F4C534", "#F8D86E", "#FBE8AA", "#FDF5DA"] },
+      "flag-deep": { "role": "secondary", "displayName": "Flag Deep", "canonical": "#E5B320", "tonalRamp": ["#3D2F06", "#6B520B", "#A67E11", "#E5B320", "#F4C534", "#F8D86E", "#FBE8AA", "#FDF5DA"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page h1 (uppercase on interior pages), footer contact title, experience year column." },
+      "headline": { "displayName": "Headline", "purpose": "Uppercase condensed section titles." },
+      "title": { "displayName": "Title", "purpose": "Row and entry titles in Ink." },
+      "lead": { "displayName": "Lead", "purpose": "Hero intro and summary paragraph." },
+      "body": { "displayName": "Body", "purpose": "Descriptions, abstracts, bullets in Pencil." },
+      "label": { "displayName": "Label", "purpose": "Table header cells, dt field names, the Now cell, counts, publication topic chips." }
+    },
+    "fontFaces": [
+      { "family": "Archivo", "weight": "100 900", "stretch": "62% 125%", "display": "swap", "src": "/fonts/archivo-wdth-latin.woff2", "preload": true },
+      { "family": "Archivo", "weight": "100 900", "stretch": "62% 125%", "display": "swap", "src": "/fonts/archivo-wdth-latin-ext.woff2" },
+      { "family": "Material Symbols Outlined", "variation": "FILL 0, wght 400, GRAD 0, opsz 24", "src": "Google Fonts stylesheet", "purpose": "UI icons" }
+    ],
+    "shadows": [
+      { "name": "modal-lift", "value": "0 24px 60px -20px rgba(10, 53, 39, 0.45)", "purpose": "Pixloo download dialog only; the rest of the system is flat." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "All authored motion (entrance, press, lift, zoom, modal)." },
+      { "name": "enter-rise", "value": "640ms ease-out, translateY(14px) to none with fade; stagger via --d 0/120/200/260ms", "purpose": "Hero and page-intro lines on load." },
+      { "name": "enter-settle", "value": "900ms ease-out, scale(1.035) to none with fade, 120ms delay", "purpose": "Home portrait on load." },
+      { "name": "marker-draw", "value": "520ms ease-out, background-size 0% to 100% 0.36em, 160ms delay", "purpose": "Yellow highlighter band across the hero accent word." },
+      { "name": "button-press", "value": "scale(0.97), 160ms ease-out; colors 150ms ease", "purpose": "Button active state." },
+      { "name": "lift", "value": "translateY(-2px), 180ms ease-out", "purpose": "Hover lift, fine pointers only." },
+      { "name": "zoom", "value": "img scale(1.03), 600ms ease-out", "purpose": "Thumbnail hover inside fixed frame, fine pointers only." },
+      { "name": "modal-in", "value": "240ms ease-out, translateY(8px) scale(0.97) to none; backdrop fade 200ms", "purpose": "Modal entrance." },
+      { "name": "reduced-motion", "value": "entrances become 200ms fade; marker static; hover and press transforms removed", "purpose": "prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ],
+    "layout": {
+      "wrapMaxWidth": "1240px",
+      "gutters": { "base": "20px", "sm": "32px", "lg": "48px" },
+      "grid": "12 columns from lg"
+    },
+    "browserSurfaces": {
+      "selection": { "background": "#F4C534", "color": "#0A3527" },
+      "focusRing": "2px solid #0F4A35, offset 3px; #F4C534 inside .on-green",
+      "caret": "#0F4A35",
+      "scrollbar": "#0F4A35 thumb on #E3E9E2 track",
+      "accentColor": "#0F4A35",
+      "themeColor": "#EEF3EC"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on paper: resume downloads, App Store links, PDF view.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 16l-5-5 1.4-1.4 2.6 2.6V4h2v8.2l2.6-2.6L17 11l-5 5zM5 20v-2h14v2H5z\" fill=\"currentColor\"/></svg>Resume (1 page)</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid; border-radius: 0; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #0F4A35; outline-offset: 3px; } .ds-icon { width: 18px; height: 18px; } .ds-btn-primary { background: #0F4A35; border-color: #0F4A35; color: #F1F6F0; } .ds-btn-primary:hover { background: #0A3527; border-color: #0A3527; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Second action on paper: 2-page resume, repo links, Verify on Trailhead.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">Resume (2 page)</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid; border-radius: 0; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #0F4A35; outline-offset: 3px; } .ds-btn-secondary { background: transparent; border-color: #0F4A35; color: #0F4A35; } .ds-btn-secondary:hover { background: #E3E9E2; } .ds-btn-secondary[disabled] { opacity: 0.6; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Flag Button",
+      "kind": "button",
+      "refersTo": "button-flag",
+      "description": "The one primary action on a green field (footer Email me).",
+      "html": "<div class=\"ds-field\"><a class=\"ds-btn ds-btn-flag\" href=\"#\">Email me</a></div>",
+      "css": ".ds-field { background: #0F4A35; padding: 24px; } .ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid; border-radius: 0; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #F4C534; outline-offset: 3px; } .ds-btn-flag { background: #F4C534; border-color: #F4C534; color: #0A3527; } .ds-btn-flag:hover { background: #E5B320; border-color: #E5B320; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions on a green field (footer resume downloads).",
+      "html": "<div class=\"ds-field\"><a class=\"ds-btn ds-btn-ghost\" href=\"#\">Resume (1 page)</a></div>",
+      "css": ".ds-field { background: #0F4A35; padding: 24px; } .ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid; border-radius: 0; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #F4C534; outline-offset: 3px; } .ds-btn-ghost { background: transparent; border-color: rgba(241, 246, 240, 0.4); color: #F1F6F0; } .ds-btn-ghost:hover { border-color: #F1F6F0; background: rgba(241, 246, 240, 0.1); }"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Square tags on paper (project tags) and on green (Skills).",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">Flutter</li><li class=\"ds-chip\">Firebase</li></ul><ul class=\"ds-chips ds-on-green\"><li class=\"ds-chip ds-chip-on-green\">Python</li><li class=\"ds-chip ds-chip-on-green\">TypeScript</li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 12px; padding: 12px; background: #EEF3EC; } .ds-chips.ds-on-green { background: #0F4A35; } .ds-chip { display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid #C9D2CB; border-radius: 0; color: #4B5D54; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 0.8125rem; line-height: 1.25; } .ds-chip-on-green { border-color: rgba(241, 246, 240, 0.3); color: #F1F6F0; }"
+    },
+    {
+      "name": "Scorecard Table",
+      "kind": "custom",
+      "refersTo": "scorecard-header",
+      "description": "Signature ruled experience table: green header row, year column, Now cell.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-head\"><div>Year</div><div>Role and company</div><div>When</div></div><div class=\"ds-row\"><div class=\"ds-year\">2025</div><div><h3 class=\"ds-role\">AI Engineer</h3><p class=\"ds-co\">SERVPRO</p></div><div><span class=\"ds-now\">Now</span><span class=\"ds-range\">2025 – Present</span></div></div></div>",
+      "css": ".ds-card { border: 1px solid #0F4A35; background: #F9FBF8; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-head, .ds-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 12.5rem; } .ds-head { background: #0F4A35; color: #F1F6F0; font-stretch: 85%; font-weight: 700; font-size: 0.75rem; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; } .ds-head > div { padding: 12px 20px; } .ds-row > div { padding: 24px 20px; } .ds-row > div + div { border-left: 1px solid #C9D2CB; } .ds-year { font-stretch: 72%; font-weight: 800; font-size: 1.875rem; line-height: 0.94; color: #0F4A35; font-variant-numeric: tabular-nums; } .ds-role { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.375; color: #10241B; } .ds-co { margin: 2px 0 0; font-weight: 600; color: #0F4A35; } .ds-now { display: inline-block; margin-bottom: 8px; padding: 2px 6px; background: #F4C534; color: #0A3527; font-stretch: 85%; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; } .ds-range { display: block; color: #10241B; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Card Info Row",
+      "kind": "custom",
+      "refersTo": "scorecard-row",
+      "description": "Ruled four-cell fact row closing the Home hero.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Now</dt><dd>AI Engineer at SERVPRO</dd></div><div><dt>Based</dt><dd>Los Angeles, CA</dd></div><div><dt>Degree</dt><dd>M.S. Computer Science</dd></div><div><dt>Languages</dt><dd>English and Spanish</dd></div></dl>",
+      "css": ".ds-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-left: 1px solid #C9D2CB; border-top: 1px solid #C9D2CB; background: #EEF3EC; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-facts > div { padding: 16px 20px; border-right: 1px solid #C9D2CB; border-bottom: 1px solid #C9D2CB; } .ds-facts dt { color: #4B5D54; font-stretch: 85%; font-weight: 700; font-size: 0.75rem; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; } .ds-facts dd { margin: 6px 0 0; font-weight: 600; color: #10241B; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky paper bar with green monogram, underline links, and a small Resume button.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-mono\">BB</span><span><b>Brian Bales</b><small>AI Engineer</small></span></a><ul><li><a class=\"ds-link ds-active\" href=\"#\">Home</a></li><li><a class=\"ds-link\" href=\"#\">Projects</a></li><li><a class=\"ds-link\" href=\"#\">Publications</a></li></ul><a class=\"ds-resume\" href=\"#\">Resume</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding: 0 32px; background: #EEF3EC; border-bottom: 1px solid #C9D2CB; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #10241B; } .ds-brand small { display: block; font-size: 0.75rem; color: #4B5D54; } .ds-brand b { display: block; } .ds-mono { display: grid; place-items: center; width: 36px; height: 36px; background: #0F4A35; color: #F1F6F0; font-stretch: 72%; font-weight: 800; font-size: 1.05rem; } .ds-nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; } .ds-link { position: relative; display: block; padding: 8px 0; font-size: 0.95rem; font-weight: 500; color: #4B5D54; text-decoration: none; transition: color 150ms ease; } .ds-link::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; transition: background-color 150ms ease; } .ds-link:hover { color: #0F4A35; } .ds-link:hover::after { background: #C9D2CB; } .ds-link.ds-active { color: #0F4A35; } .ds-link.ds-active::after { background: #0F4A35; } .ds-link:focus-visible, .ds-resume:focus-visible { outline: 2px solid #0F4A35; outline-offset: 3px; } .ds-resume { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #0F4A35; border: 1px solid #0F4A35; color: #F1F6F0; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: background-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-resume:hover { background: #0A3527; } .ds-resume:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Hero Marker",
+      "kind": "custom",
+      "refersTo": "now-marker",
+      "description": "Yellow highlighter band under the hero accent word, drawn once on load.",
+      "html": "<h1 class=\"ds-display\">I build <mark class=\"ds-marker\">production-ready</mark> AI software</h1>",
+      "css": ".ds-display { margin: 0; padding: 24px; background: #EEF3EC; color: #0F4A35; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-stretch: 72%; font-weight: 800; font-size: 4rem; line-height: 0.94; letter-spacing: -0.01em; } .ds-marker { color: inherit; background-color: transparent; background-image: linear-gradient(#F4C534, #F4C534); background-repeat: no-repeat; background-position: 0 88%; background-size: 100% 0.36em; padding: 0 0.04em; white-space: nowrap; animation: ds-draw 520ms cubic-bezier(0.23, 1, 0.32, 1) 160ms both; } @keyframes ds-draw { from { background-size: 0% 0.36em; } to { background-size: 100% 0.36em; } } @media (prefers-reduced-motion: reduce) { .ds-marker { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Course Scorecard",
+    "overview": "The site is a printed golf course scorecard: a ruled card that records where Brian has played, in order, and what he shot. Card stock with a faint green cast is the ground; one course-green ink does everything else, setting the type, drawing the hairline rules, filling the header row of every table, and covering whole regions as flat fields (the hero portrait panel, the Skills band, the footer). A single pin-flag yellow appears only where a scorecard would mark something: the one word of the hero headline under a highlighter band, the \"Now\" cell of the current job, and the primary action sitting on a green field.\n\nInformation reads as a table, not as a feed of cards. Experience is a four-column ruled grid (Year, Role and company, Where, When) under a solid green header row; Skills is a yardage table of category and chips; secondary projects and publications are ruled rows that open with a data cell. Archivo carries the whole voice: squeezed to 72 to 85% width and set heavy and uppercase for heads and labels, opened to normal width for reading.\n\nThe world rejects both the dark-terminal neon developer portfolio and its opposite, the bare white resume clone. No glows, no gradients, no nested cards, no rounded panels.",
+    "keyCharacteristics": [
+      "One green ink plus green-cast paper; yellow is a marker, never decoration.",
+      "Color commits as flat fields covering whole regions, not scattered accents.",
+      "Hairline ruled grids with square-cornered cells.",
+      "Condensed heavy uppercase for heads and table labels; normal-width Archivo for reading.",
+      "Flat throughout: depth comes from fields and rules, not shadows."
+    ],
+    "rules": [
+      { "name": "The Two Inks Rule", "body": "Green and paper do all the work, rules and buttons included. Any new color beyond these tokens has to be a photograph's own background.", "section": "colors" },
+      { "name": "The Flag Rule", "body": "Yellow marks exactly three things: the hero marker band, the \"Now\" cell, and the primary action on a green field. A yellow label, heading, or icon anywhere else is wrong.", "section": "colors" },
+      { "name": "The Flat Field Rule", "body": "When green enters a region, it fills the whole region edge to edge. Never a green stripe, badge cluster, or accent bar on paper.", "section": "colors" },
+      { "name": "The Squeeze Rule", "body": "Heads are narrowed, never just enlarged: display at 72% width, section titles at 75%, labels at 85%. Reading text stays at normal width.", "section": "typography" },
+      { "name": "The Ledger Numerals Rule", "body": "Years, date ranges, counts, and credential IDs use tabular numerals (`.tabular`); body text keeps proportional figures.", "section": "typography" },
+      { "name": "The Ruled Card Rule", "body": "Groups open on a rule: a 2px Course Green rule under a section title or atop a list, then 1px Hairline rules between entries. Never a gap-separated grid of floating cards.", "section": "layout" }
+    ],
+    "dos": [
+      "Do keep every surface on the two inks: Card Stock (#EEF3EC) and Course Green (#0F4A35), with Scorecard White (#F9FBF8) only inside ruled tables.",
+      "Do fill whole regions when green enters (hero portrait field, Skills band, footer), with On-Green (#F1F6F0) and On-Green Muted (#C3DACB) for type on it.",
+      "Do open every group with a 2px Course Green rule and divide entries with 1px Hairline (#C9D2CB) rules.",
+      "Do set section titles and table heads in condensed heavy uppercase (800 at 75% width; labels 700 at 85% width, 0.08em tracking).",
+      "Do use tabular numerals for years, ranges, counts, and IDs.",
+      "Do keep corners square; the only rounding is the 22% App Store icon shape.",
+      "Do keep entrance motion to the hero on `cubic-bezier(0.23, 1, 0.32, 1)` with a reduced-motion fade fallback."
+    ],
+    "donts": [
+      "Don't use Pin-Flag Yellow (#F4C534) for labels, headings, icons, or decoration; it marks only the hero band, the \"Now\" cell, and the primary action on green.",
+      "Don't add shadows, glows, or gradients to cards, buttons, or sections; the modal lift is the only shadow.",
+      "Don't lay out work as a grid of floating, gap-separated cards or nest cards; use ruled rows and tables.",
+      "Don't put a kicker or eyebrow label above a heading.",
+      "Don't turn a metadata value into a display-size stat; publication and fact values stay at body weight.",
+      "Don't use gray for secondary text on green; tint it from the green (On-Green Muted).",
+      "Don't add a second typeface; vary Archivo's width and weight instead."
+    ]
+  }
+}
